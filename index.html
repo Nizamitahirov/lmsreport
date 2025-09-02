@@ -3,617 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LMS Dashboard — Full Width</title>
+  <title>LMS Dashboard — Final Polished Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #0b1220; /* deep indigo */
-      --card: #0f172a; /* slate-900 */
-      --muted: #94a3b8; /* slate-400 */
-      --text: #e2e8f0; /* slate-200 */
-      --accent: #7c3aed; /* violet-600 */
-      --accent-2: #22d3ee; /* cyan-400 */
-      --good: #10b981; /* emerald */
-      --warn: #f59e0b; /* amber */
-      --bad: #ef4444; /* red */
-      --ring: 0 0 0 2px rgba(124,58,237,.35), 0 0 32px rgba(34,211,238,.15);
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
-      --grid-gap: 18px;
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      /* PETRONAS THEME - DARK */
+      --bg: #111827; --card: #1f2937; --muted: #9ca3af; --text: #e5e7eb;
+      --accent: #00a19b; --accent-2: #a3a3a3; --good: #10b981; --warn: #f59e0b; --bad: #ef4444;
+      --ring: 0 0 0 2px rgba(0, 161, 155, .35), 0 0 32px rgba(163, 163, 163, .15);
+      --radius: 18px; --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+      --grid-gap: 18px; --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     [data-theme="light"] {
-      --bg: #f8fafc; /* slate-50 */
-      --card: #ffffff; /* white */
-      --muted: #64748b; /* slate-600 */
-      --text: #1f2937; /* slate-900 */
-      --ring: 0 0 0 2px rgba(124,58,237,.25), 0 0 16px rgba(34,211,238,.1);
-      --shadow: 0 4px 20px rgba(0,0,0,.1), inset 0 1px 0 rgba(255,255,255,.5);
+      --bg: #f9fafb; --card: #ffffff; --muted: #6b7280; --text: #1f2937;
+      --ring: 0 0 0 2px rgba(0, 161, 155, .25), 0 0 16px rgba(163, 163, 163, .1);
+      --shadow: 0 4px 20px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.5);
     }
-
     * { box-sizing: border-box; }
     html, body { height: 100%; }
-    body {
-      margin: 0;
-      background: 
-        radial-gradient(1200px 600px at -10% -10%, rgba(34,211,238,.08), transparent 55%),
-        radial-gradient(1200px 800px at 110% 10%, rgba(124,58,237,.10), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      transition: var(--transition);
-    }
-
-    .container {
-      max-width: 1600px;
-      margin: 24px auto;
-      padding: 0 18px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .title {
-      font-weight: 800;
-      font-size: clamp(20px, 2.6vw, 32px);
-      letter-spacing: .2px;
-    }
-
-    .title span {
-      opacity: .75;
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,211,238,.15));
-      border: 1px solid rgba(255,255,255,.06);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: var(--transition);
-    }
-
-    .btn:hover {
-      background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(34,211,238,.25));
-      transform: scale(1.02);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .theme-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.06);
-    }
-
-    .theme-toggle input {
-      display: none;
-    }
-
-    .theme-toggle .slider {
-      width: 36px;
-      height: 20px;
-      background: rgba(255,255,255,.1);
-      border-radius: 999px;
-      position: relative;
-      transition: var(--transition);
-    }
-
-    .theme-toggle .slider::before {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      background: var(--accent);
-      border-radius: 50%;
-      top: 2px;
-      left: 2px;
-      transition: var(--transition);
-    }
-
-    .theme-toggle input:checked + .slider::before {
-      transform: translateX(16px);
-    }
-
-    /* KPI cards */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: var(--grid-gap);
-      margin-bottom: var(--grid-gap);
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(17,24,39,.75), rgba(15,23,42,.9));
-      border: 1px solid rgba(255,255,255,.06);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .card {
-      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(243,244,246,.95));
-      border: 1px solid rgba(0,0,0,.05);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(0,0,0,.2);
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: auto -20% -20% auto;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(closest-side, rgba(124,58,237,.25), transparent);
-      filter: blur(6px);
-      border-radius: 50%;
-    }
-
-    .kpi-label {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-    }
-
-    .kpi-value {
-      font-size: clamp(20px, 3vw, 32px);
-      font-weight: 800;
-      margin-top: 8px;
-    }
-
-    .trend {
-      font-size: 12px;
-      margin-top: 6px;
-    }
-
-    .trend.positive { color: var(--good); }
-    .trend.negative { color: var(--bad); }
-
-    /* Main grid */
-    .grid {
-      display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: var(--grid-gap);
-    }
-
-    @media (max-width: 1200px) {
-      .kpis { grid-template-columns: repeat(3, 1fr); }
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 720px) {
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* Left column */
-    .panel {
-      background: linear-gradient(180deg, rgba(17,24,39,.65), rgba(15,23,42,.85));
-      border: 1px solid rgba(255,255,255,.06);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .panel {
-      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(243,244,246,.95));
-      border: 1px solid rgba(0,0,0,.05);
-    }
-
-    .panel-header {
-      padding: 16px 18px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .panel-header {
-      border-bottom: 1px solid rgba(0,0,0,.05);
-    }
-
-    .panel-title {
-      font-weight: 700;
-    }
-
-    .panel-body {
-      padding: 16px 18px;
-    }
-
-    .chart-wrap {
-      height: 280px;
-    }
-
-    canvas {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Right column: Leaderboards & Top Courses */
-    .aside-content {
-      display: flex;
-      flex-direction: column;
-      gap: var(--grid-gap);
-    }
-
-    .top-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .course-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(124,58,237,.08);
-      border: 1px solid rgba(124,58,237,.25);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .course-item {
-      background: rgba(124,58,237,.04);
-      border: 1px solid rgba(124,58,237,.15);
-    }
-
-    .course-item:hover {
-      background: rgba(124,58,237,.15);
-      transform: translateY(-2px);
-    }
-
-    .course-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stars {
-      display: inline-flex;
-      gap: 2px;
-    }
-
-    .star {
-      font-size: 14px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
-    }
-
-    /* Filters */
-    .filters {
-      display: grid;
-      gap: 12px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 14px;
-      padding: 4px;
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .segmented {
-      background: rgba(0,0,0,.05);
-      border: 1px solid rgba(0,0,0,.1);
-    }
-
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: var(--transition);
-    }
-
-    .segmented button.active {
-      background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(34,211,238,.25));
-      box-shadow: var(--ring);
-    }
-
-    .filter-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .control {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .label {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .input, select, .multiselect {
-      background: rgba(2,6,23,.6);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .input, [data-theme="light"] select, [data-theme="light"] .multiselect {
-      background: rgba(0,0,0,.05);
-      border: 1px solid rgba(0,0,0,.1);
-    }
-
-    .multiselect {
-      max-height: 120px;
-      overflow: auto;
-      padding: 8px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
-    .chip {
-      background: rgba(124,58,237,.25);
-      border: 1px solid rgba(124,58,237,.35);
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .chip {
-      background: rgba(124,58,237,.15);
-      border: 1px solid rgba(124,58,237,.25);
-    }
-
-    .apply-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: flex-end;
-      margin-top: 8px;
-    }
-
-    /* Enhanced Department Dropdown */
-    .dropdown {
-      position: relative;
-    }
-
-    .dropdown-toggle {
-      background: rgba(2,6,23,.6);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .dropdown-toggle {
-      background: rgba(0,0,0,.05);
-      border: 1px solid rgba(0,0,0,.1);
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      margin-top: 4px;
-      max-height: 200px;
-      overflow-y: auto;
-      z-index: 10;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: var(--transition);
-    }
-
-    .dropdown-menu.show {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .dropdown-item {
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .dropdown-item:hover {
-      background: rgba(124,58,237,.1);
-    }
-
-    /* Data table */
-    .table-wrap {
-      overflow: auto;
-      border-top: 1px solid rgba(255,255,255,.06);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .table-wrap {
-      border-top: 1px solid rgba(0,0,0,.05);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      min-width: 1200px;
-    }
-
-    thead th {
-      position: sticky;
-      top: 0;
-      background: rgba(2,6,23,.8);
-      backdrop-filter: blur(6px);
-      z-index: 1;
-      text-align: left;
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      padding: 12px 10px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] thead th {
-      background: rgba(255,255,255,.9);
-      border-bottom: 1px solid rgba(0,0,0,.05);
-    }
-
-    tbody td {
-      padding: 12px 10px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] tbody td {
-      border-bottom: 1px solid rgba(0,0,0,.05);
-    }
-
-    tbody tr:hover {
-      background: rgba(124,58,237,.07);
-    }
-
-    .status {
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .Assigned {
-      background: rgba(148,163,184,.15);
-      border: 1px solid rgba(148,163,184,.35);
-    }
-
-    ."In Progress" {
-      background: rgba(245,158,11,.15);
-      border: 1px solid rgba(245,158,11,.45);
-    }
-
-    .Completed {
-      background: rgba(16,185,129,.15);
-      border: 1px solid rgba(16,185,129,.45);
-    }
-
-    .Failed {
-      background: rgba(239,68,68,.15);
-      border: 1px solid rgba(239,68,68,.45);
-    }
-
-    /* Leaderboards */
-    .leaderboards {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lb-item {
-      display: grid;
-      grid-template-columns: 28px 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(255,255,255,.06);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] .lb-item {
-      background: rgba(0,0,0,.02);
-      border: 1px solid rgba(0,0,0,.05);
-    }
-
-    .lb-item:hover {
-      background: rgba(124,58,237,.1);
-      transform: translateY(-2px);
-    }
-
-    .rank {
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(124,58,237,.45), rgba(34,211,238,.35));
-      border-radius: 9px;
-      font-weight: 800;
-    }
-
-    .value {
-      font-weight: 800;
-    }
-
-    .footer-note {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 8px;
-    }
+    body { margin: 0; background: radial-gradient(1200px 600px at -10% -10%, rgba(163, 163, 163, .08), transparent 55%), radial-gradient(1200px 800px at 110% 10%, rgba(0, 161, 155, .10), transparent 60%), var(--bg); color: var(--text); font-family: 'Poppins', ui-sans-serif, system-ui; font-size: 14px; line-height: 1.45; transition: var(--transition); }
+    .container { max-width: 1600px; margin: 24px auto; padding: 0 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .title { font-weight: 700; font-size: clamp(20px, 2.6vw, 32px); letter-spacing: .2px; }
+    .title span { opacity: .75; font-weight: 500; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .btn { background: linear-gradient(135deg, rgba(0, 161, 155, .25), rgba(163, 163, 163, .15)); border: 1px solid rgba(255,255,255,.06); color: var(--text); padding: 10px 14px; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow); transition: var(--transition); font-weight: 600; }
+    [data-theme="light"] .btn { border: 1px solid rgba(0,0,0,.08); }
+    .btn:hover { background: linear-gradient(135deg, rgba(0, 161, 155, .35), rgba(163, 163, 163, .25)); transform: scale(1.02); }
+    .theme-toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.06); transition: var(--transition); }
+    [data-theme="light"] .theme-toggle { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.08); }
+    .theme-toggle input { display: none; }
+    .theme-toggle .slider { width: 36px; height: 20px; background: rgba(255,255,255,.1); border-radius: 999px; position: relative; transition: var(--transition); }
+    [data-theme="light"] .theme-toggle .slider { background: rgba(0,0,0,.1); }
+    .theme-toggle .slider::before { content: ''; position: absolute; width: 16px; height: 16px; background: var(--accent); border-radius: 50%; top: 2px; left: 2px; transition: var(--transition); }
+    .theme-toggle input:checked + .slider::before { transform: translateX(16px); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; position: relative; overflow: hidden; transition: var(--transition); }
+    [data-theme="light"] .card { border: 1px solid rgba(0,0,0,.05); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+    .card::after { content: ""; position: absolute; inset: auto -20% -20% auto; width: 120px; height: 120px; background: radial-gradient(closest-side, var(--accent), transparent); opacity: 0.15; filter: blur(6px); border-radius: 50%; }
+    .kpi-label { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+    .kpi-value { font-size: clamp(20px, 2.5vw, 28px); font-weight: 700; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: var(--grid-gap); width: 100%; align-items: start; }
+    .panel { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition); }
+    [data-theme="light"] .panel { border: 1px solid rgba(0,0,0,.05); }
+    .panel-header { padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: space-between; transition: var(--transition); }
+    [data-theme="light"] .panel-header { border-bottom: 1px solid rgba(0,0,0,.05); }
+    .panel-title { font-weight: 600; font-size: 16px; }
+    .panel-body { padding: 16px 18px; }
+    .main-charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap); }
+    .chart-wrap { height: 260px; position: relative; }
+    .left-column { display: flex; flex-direction: column; gap: var(--grid-gap); }
+    .right-column { display: flex; flex-direction: column; gap: var(--grid-gap); }
+    .full-width-section { margin-top: var(--grid-gap); }
+    .top-list { display: flex; flex-direction: column; gap: 12px; }
+    .course-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(0, 161, 155, .08); border: 1px solid rgba(0, 161, 155, .25); transition: var(--transition); }
+    [data-theme="light"] .course-item { background: rgba(0, 161, 155, .04); border: 1px solid rgba(0, 161, 155, .15); }
+    .course-item:hover { background: rgba(0, 161, 155, .15); transform: translateY(-2px); }
+    .course-name { font-weight: 600; font-size: 14px; }
+    .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    .stars { display: inline-flex; gap: 2px; color: #f59e0b; }
+    .segmented { display: inline-flex; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 4px; transition: var(--transition); }
+    [data-theme="light"] .segmented { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.1); }
+    .segmented button { border: none; background: transparent; color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+    .segmented button.active { background: linear-gradient(135deg, rgba(0, 161, 155, .35), rgba(163, 163, 163, .25)); box-shadow: var(--ring); }
+    .filters { display: flex; flex-direction: column; gap: 16px; }
+    .filter-active-area { min-height: 80px; }
+    .control { display: flex; flex-direction: column; gap: 8px; }
+    .label { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .input, select { background: var(--bg); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; color: var(--text); transition: var(--transition); font-family: 'Poppins';}
+    [data-theme="light"] .input, [data-theme="light"] select { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.1); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: rgba(0, 161, 155, .25); border: 1px solid rgba(0, 161, 155, .35); padding: 4px 8px; border-radius: 999px; font-size: 12px; transition: var(--transition); }
+    [data-theme="light"] .chip { background: rgba(0, 161, 155, .15); border: 1px solid rgba(0, 161, 155, .25); }
+    .apply-bar { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 8px; border-top: 1px solid rgba(255,255,255,.06); padding-top: 16px; }
+    [data-theme="light"] .apply-bar { border-top-color: rgba(0,0,0,.05); }
+    .dropdown { position: relative; }
+    .dropdown-toggle { background: var(--bg); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
+    [data-theme="light"] .dropdown-toggle { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.1); }
+    .dropdown-menu { position: absolute; top: 105%; left: 0; right: 0; background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; margin-top: 4px; max-height: 200px; overflow-y: auto; z-index: 10; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(10px); transition: var(--transition); }
+    .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-item { padding: 8px 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: var(--transition); }
+    .dropdown-item:hover { background: rgba(0, 161, 155, .1); }
+    .dropdown-item input[type="checkbox"] { accent-color: var(--accent); }
+    .table-wrap { overflow-x: auto; border-top: 1px solid rgba(255,255,255,.06); transition: var(--transition); width: 100%; }
+    [data-theme="light"] .table-wrap { border-top: 1px solid rgba(0,0,0,.05); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    thead th { position: sticky; top: 0; background: rgba(31, 41, 55, 0.8); backdrop-filter: blur(6px); z-index: 1; text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,.06); transition: var(--transition); }
+    [data-theme="light"] thead th { background: rgba(255,255,255,.8); border-bottom: 1px solid rgba(0,0,0,.05); }
+    tbody td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,.06); transition: var(--transition); }
+    [data-theme="light"] tbody td { border-bottom: 1px solid rgba(0,0,0,.05); }
+    tbody tr:hover { background: rgba(0, 161, 155, .07); }
+    .status { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; text-align: center; color: white; border: none; }
+    [data-theme="light"] .status { color: var(--text); }
+    .status.Assigned { background-color: var(--muted); }
+    [data-theme="light"] .status.Assigned { background-color: #e5e7eb; }
+    .status.In-Progress { background-color: var(--warn); color: #1f2937; }
+    .status.Completed { background-color: var(--good); }
+    .status.Failed { background-color: var(--bad); }
+    .lb-list { display: flex; flex-direction: column; gap: 10px; }
+    .lb-item { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); transition: var(--transition); }
+    [data-theme="light"] .lb-item { background: rgba(0,0,0,.02); border: 1px solid rgba(0,0,0,.05); }
+    .lb-item:hover { background: rgba(0, 161, 155, .1); transform: translateY(-2px); }
+    .rank { width: 28px; height: 28px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(0, 161, 155, .45), rgba(163, 163, 163, .35)); border-radius: 9px; font-weight: 700; }
+    .value { font-weight: 700; color: var(--accent); }
+    .footer-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    
+    #leaderboard-panel {
+      min-height: 580px; /* Düzəldilmiş hündürlük */
+    }
+
+    @media (min-width: 1550px) { .kpis { grid-template-columns: repeat(9, 1fr); } }
+    @media (max-width: 1200px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr; } #leaderboard-panel { min-height: auto; } }
+    @media (max-width: 900px) { .main-charts-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body data-theme="dark">
@@ -623,572 +129,153 @@
       <div class="actions">
         <button id="btnReset" class="btn">Reset Filters</button>
         <button id="btnExport" class="btn">Export CSV</button>
-        <label class="theme-toggle">
-          <input type="checkbox" id="themeToggle">
-          <span class="slider"></span>
-          <span>Toggle Theme</span>
-        </label>
+        <label class="theme-toggle"><input type="checkbox" id="themeToggle"><span class="slider"></span></label>
       </div>
     </header>
-
-    <!-- KPI CARDS -->
-    <section class="kpis" id="kpiRow">
-      <!-- Filled by JS -->
-    </section>
-
-    <!-- MAIN GRID -->
+    
+    <section class="kpis" id="kpiRow"></section>
+    
     <section class="grid">
-      <!-- Left -->
-      <div class="left">
+      <div class="left-column">
+        <div class="main-charts-grid">
+          <div class="panel"><div class="panel-header"><div class="panel-title">📈 Training Hours by Month</div></div><div class="panel-body"><div class="chart-wrap"><canvas id="hoursChart"></canvas></div></div></div>
+          <div class="panel"><div class="panel-header"><div class="panel-title">📜 Certification Rate</div></div><div class="panel-body"><div class="chart-wrap"><canvas id="certificationChart"></canvas></div></div></div>
+          <div class="panel"><div class="panel-header"><div class="panel-title">🏢 Top 5 Depts by Hours</div></div><div class="panel-body"><div class="chart-wrap"><canvas id="departmentHoursChart"></canvas></div></div></div>
+          <div class="panel"><div class="panel-header"><div class="panel-title">📉 Course Drop-off Status</div></div><div class="panel-body"><div class="chart-wrap"><canvas id="dropOffChart"></canvas></div></div></div>
+        </div>
         <div class="panel">
-          <div class="panel-header">
-            <div class="panel-title">📈 Hours Spent by Month</div>
-            <div class="meta" id="chartMeta"></div>
-          </div>
+          <div class="panel-header"><div class="panel-title">📅 Daily Completion Trends</div></div>
           <div class="panel-body">
-            <div class="chart-wrap"><canvas id="hoursChart" width="1200" height="280"></canvas></div>
+            <div class="chart-wrap" style="height: 270px;"><canvas id="dailyTrendChart"></canvas></div>
           </div>
         </div>
-
-        <div class="panel" style="margin-top: var(--grid-gap)">
-          <div class="panel-header">
-            <div class="panel-title">🧭 Filter Panel</div>
-            <div class="segmented" id="modeTabs">
-              <button data-mode="department" class="active">By Department</button>
-              <button data-mode="position">By Position</button>
-              <button data-mode="employee">By Employee</button>
-              <button data-mode="course">By Course</button>
-            </div>
-          </div>
+      </div>
+      <div class="right-column">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">🌟 Top 5 Rated Courses</div></div>
+          <div class="panel-body"><div class="top-list" id="topCourses"></div></div>
+        </div>
+        <div class="panel" id="leaderboard-panel">
+          <div class="panel-header"><div class="panel-title">🏆 Leaderboards</div></div>
           <div class="panel-body">
-            <div class="filters" id="filters">
-              <!-- Dynamic controls below -->
-              <div class="filter-row">
-                <div class="control dropdown" id="ctlDepartment">
-                  <div class="label">Department</div>
-                  <div class="dropdown-toggle" id="depToggle">Select Departments <span>▼</span></div>
-                  <div class="dropdown-menu" id="depDropdown"></div>
-                  <div class="chips" id="depChips"></div>
-                </div>
-                <div class="control" id="ctlPosition">
-                  <div class="label">Position</div>
-                  <div class="multiselect" id="posMultiselect"></div>
-                  <div class="chips" id="posChips"></div>
-                </div>
-                <div class="control" id="ctlEmployee">
-                  <div class="label">Employee</div>
-                  <input class="input" id="empSearch" placeholder="Search employee… (min 2 chars)" />
-                </div>
-                <div class="control" id="ctlCourse">
-                  <div class="label">Course</div>
-                  <select id="courseSelect"></select>
-                </div>
-              </div>
-              <div class="apply-bar">
-                <span class="footer-note" id="resultCount"></span>
-                <button class="btn" id="applyFilters">Apply</button>
-              </div>
+            <div class="segmented" id="leaderboardSwitch" style="margin-bottom: 16px;">
+              <button data-leaderboard="hours" class="active">By Training Hours</button>
+              <button data-leaderboard="completion">By Completion</button>
             </div>
-
-            <div class="table-wrap" style="margin-top:12px">
-              <table id="dataTable">
-                <thead>
-                  <tr>
-                    <th>Employee Name</th>
-                    <th>Position</th>
-                    <th>Department</th>
-                    <th>Course Name</th>
-                    <th>Status</th>
-                    <th>Progress %</th>
-                    <th>Assignment Date</th>
-                    <th>Completion Date</th>
-                    <th>Range (days)</th>
-                    <th>Certificate</th>
-                    <th>Grade</th>
-                    <th>Badge</th>
-                    <th>Next Assignment</th>
-                    <th>Rate</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+            <div class="leaderboards">
+              <div class="lb-list" id="leaderboardHoursContent"></div>
+              <div class="lb-list" id="leaderboardCompletionContent" style="display: none;"></div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Right -->
-      <aside class="panel">
+    <section class="full-width-section">
+      <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">🌟 Top Rated Courses (Top 10)</div>
-        </div>
-        <div class="panel-body">
-          <div class="aside-content">
-            <div class="top-list" id="topCourses"></div>
-            <div class="leaderboards" id="leaderboards">
-              <div class="panel" style="background:transparent;border:none;box-shadow:none">
-                <div class="panel-header"><div class="panel-title">🏆 Top 5 — Training Hours</div></div>
-                <div class="panel-body">
-                  <div class="lb-list" id="lbHours"></div>
-                </div>
-              </div>
-              <div class="panel" style="background:transparent;border:none;box-shadow:none">
-                <div class="panel-header"><div class="panel-title">🏅 Top 5 — Completed Courses</div></div>
-                <div class="panel-body">
-                  <div class="lb-list" id="lbCompleted"></div>
-                </div>
-              </div>
-            </div>
+          <div class="panel-title">🧭 Filter Panel</div>
+          <div class="segmented" id="modeTabs">
+            <button data-mode="department" class="active">By Department</button>
+            <button data-mode="position">By Position</button>
+            <button data-mode="employee">By Employee</button>
+            <button data-mode="course">By Course</button>
           </div>
         </div>
-      </aside>
+        <div class="panel-body">
+          <div class="filters" id="filters">
+            <div class="filter-active-area">
+              <div class="control dropdown" id="ctlDepartment"><div class="label">Department</div><div class="dropdown-toggle" id="depToggle">Select Departments <span>▼</span></div><div class="dropdown-menu" id="depDropdown"></div><div class="chips" id="depChips"></div></div>
+              <div class="control dropdown" id="ctlPosition"><div class="label">Position</div><div class="dropdown-toggle" id="posToggle">Select Positions <span>▼</span></div><div class="dropdown-menu" id="posDropdown"></div><div class="chips" id="posChips"></div></div>
+              <div class="control" id="ctlEmployee"><div class="label">Employee</div><input class="input" id="empSearch" placeholder="Search employee (min. 2 chars)..." /></div>
+              <div class="control" id="ctlCourse"><div class="label">Course</div><select id="courseSelect" class="input"></select></div>
+            </div>
+            <div class="apply-bar"><span class="footer-note" id="resultCount"></span><button class="btn" id="applyFilters">Apply Filters</button></div>
+          </div>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="dataTable">
+              <thead>
+                <tr>
+                  <th>Employee Name</th><th>Position</th><th>Department</th><th>Course Name</th><th>Status</th>
+                  <th>Progress %</th><th>Assignment Date</th><th>Completion Date</th><th>Range (days)</th>
+                  <th>Certificate</th><th>Grade</th><th>Badge</th><th>Next Assignment</th><th>Rate</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
-
   <script>
-    /**********************************************
-     * FAKE DATA GENERATOR (deterministic)
-     **********************************************/
     const rng = (seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280)(42);
     const pick = arr => arr[Math.floor(rng() * arr.length)];
     const range = n => Array.from({ length: n }, (_, i) => i);
-
     const Departments = ["HR", "IT", "Finance", "Sales", "Marketing", "Operations", "Logistics", "R&D"];
     const Positions = ["Manager", "Specialist", "Analyst", "Coordinator", "Engineer", "Senior Specialist", "Team Lead"];
     const Badges = ["Proficiency", "Satisfactory", "Excellence"];
-
-    const Courses = range(18).map(i => ({
-      id: 'C' + (100 + i),
-      name: ["Onboarding Essentials", "Workplace Safety", "Data Privacy", "Advanced Excel", "People Management", "Sales Mastery", "Customer Success", "Agile Basics", "Coding 101", "Marketing Analytics", "Presentation Skills", "Project Planning", "Negotiation", "Conflict Resolution", "Time Management", "L&D Strategy", "Warehouse Safety", "Finance for Non-Finance"][i],
-      rating: Math.round((3.6 + rng() * 1.4) * 10) / 10,
-    }));
-
-    const Employees = range(80).map(i => {
-      const first = ["Aylin", "Murad", "Nigar", "Tural", "Lale", "Samir", "Gunay", "Elvin", "Rashad", "Sevda", "Emin", "Ilaha", "Nurlan", "Ulvi", "Afsana", "Kamal", "Sanam", "Orxan", "Roya", "Javid"][i % 20];
-      const last = ["Mammadov", "Aliyev", "Huseynova", "Tagiyev", "Rahimova", "Karimov", "Gasimova", "Babayev", "Mustafayev", "Jafarova", "Suleymanov", "Ibrahimova"][Math.floor(rng() * 12)];
-      return {
-        id: 'E' + (1000 + i),
-        name: first + " " + last,
-        department: pick(Departments),
-        position: pick(Positions),
-      };
-    });
-
+    const Courses = range(18).map(i => ({ id: 'C' + (100 + i), name: ["Onboarding Essentials", "Workplace Safety", "Data Privacy", "Advanced Excel", "People Management", "Sales Mastery", "Customer Success", "Agile Basics", "Coding 101", "Marketing Analytics", "Presentation Skills", "Project Planning", "Negotiation", "Conflict Resolution", "Time Management", "L&D Strategy", "Warehouse Safety", "Finance for Non-Finance"][i], rating: Math.round((3.6 + rng() * 1.4) * 10) / 10, }));
+    const Employees = range(80).map(i => { const first = ["John", "Jane", "Mike", "Emily", "Chris", "Sarah", "David", "Laura", "James", "Anna", "Robert", "Linda", "William", "Mary", "Richard", "Patricia", "Joseph", "Jennifer", "Thomas", "Elizabeth"][i % 20]; const last = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez"][Math.floor(rng() * 12)]; return { id: 'E' + (1000 + i), name: first + " " + last, department: pick(Departments), position: pick(Positions), }; });
     const Statuses = ["Assigned", "In Progress", "Completed", "Failed"];
-    const now = new Date();
-    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const now = new Date(); const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
     const fmt = d => d ? d.toISOString().slice(0, 10) : '';
-
     const Assignments = [];
     for (const emp of Employees) {
-      const count = 4 + Math.floor(rng() * 6);
-      const chosen = new Set();
+      const count = 4 + Math.floor(rng() * 6); const chosen = new Set();
       for (let k = 0; k < count; k++) {
-        let course;
-        do { course = pick(Courses); } while (chosen.has(course.id));
-        chosen.add(course.id);
-        const assignDate = addDays(addDays(now, -Math.floor(rng() * 360)), -Math.floor(rng() * 10));
-        let status = pick(Statuses);
-        if (rng() < 0.55) status = "Completed";
+        let course; do { course = pick(Courses); } while (chosen.has(course.id)); chosen.add(course.id);
+        const assignDate = addDays(addDays(now, -Math.floor(rng() * 360)), -Math.floor(rng() * 10)); let status = pick(Statuses); if (rng() < 0.55) status = "Completed";
         const progress = status === "Completed" ? 100 : (status === "Assigned" ? 0 : (10 + Math.floor(rng() * 80)));
-        const daysToComplete = status === "Completed" ? 5 + Math.floor(rng() * 60) : null;
-        const completion = status === "Completed" ? addDays(assignDate, daysToComplete) : (status === "Failed" ? addDays(assignDate, 7 + Math.floor(rng() * 40)) : null);
+        const completion = status === "Completed" ? addDays(assignDate, 5 + Math.floor(rng() * 60)) : (status === "Failed" ? addDays(assignDate, 7 + Math.floor(rng() * 40)) : null);
         const grade = status === "Completed" ? (70 + Math.floor(rng() * 30)) : (status === "Failed" ? (40 + Math.floor(rng() * 30)) : null);
-        const certificate = status === "Completed" && grade >= 75;
-        const badge = status === "Completed" ? pick(Badges) : null;
-        const autoReassign = rng() < 0.25;
-        const nextAssign = autoReassign ? addDays(assignDate, 365) : null;
-        const userRate = status === "Completed" ? (1 + Math.floor(rng() * 5)) : null;
+        const certificate = status === "Completed" && grade >= 75; const badge = status === "Completed" ? pick(Badges) : null;
+        const nextAssign = rng() < 0.25 ? addDays(assignDate, 365) : null; const userRate = status === "Completed" ? (1 + Math.floor(rng() * 5)) : null;
         const hoursSpent = status === "Completed" ? (2 + Math.floor(rng() * 16)) : (progress / 100 * (2 + Math.floor(rng() * 10)));
-        Assignments.push({
-          employeeId: emp.id,
-          employee: emp.name,
-          department: emp.department,
-          position: emp.position,
-          courseId: course.id,
-          course: course.name,
-          status,
-          progress,
-          assignDate,
-          completionDate: completion,
-          rangeDays: completion ? Math.max(1, Math.round((completion - assignDate) / 86400000)) : null,
-          certificate,
-          grade,
-          badge,
-          nextAssign,
-          userRate,
-          hours: Math.round(hoursSpent)
-        });
+        Assignments.push({ employeeId: emp.id, employee: emp.name, department: emp.department, position: emp.position, courseId: course.id, course: course.name, status, progress, assignDate, completionDate: completion, rangeDays: completion ? Math.max(1, Math.round((completion - assignDate) / 86400000)) : null, certificate, grade, badge, nextAssign, userRate, hours: Math.round(hoursSpent) });
       }
     }
-
-    /**********************************************
-     * STATE & HELPERS
-     **********************************************/
-    const State = {
-      mode: 'department',
-      filters: { departments: new Set(), positions: new Set(), employeeQuery: '', courseId: null }
-    };
-
-    const unique = (arr) => Array.from(new Set(arr));
-    const by = (arr, key) => arr.reduce((m, it) => ((m[it[key]] || (m[it[key]] = [])).push(it), m), {});
-
-    function applyCurrentFilters() {
-      let rows = Assignments.slice();
-      const f = State.filters;
-      if (State.mode === 'department' && f.departments.size) {
-        rows = rows.filter(r => f.departments.has(r.department));
-      }
-      if (State.mode === 'position' && f.positions.size) {
-        rows = rows.filter(r => f.positions.has(r.position));
-      }
-      if (State.mode === 'employee' && f.employeeQuery && f.employeeQuery.length >= 2) {
-        const q = f.employeeQuery.toLowerCase();
-        rows = rows.filter(r => r.employee.toLowerCase().includes(q));
-      }
-      if (State.mode === 'course' && f.courseId) {
-        rows = rows.filter(r => r.courseId === f.courseId);
-      }
-      return rows;
-    }
-
-    /**********************************************
-     * KPI RENDER
-     **********************************************/
-    function renderKPIs() {
-      const container = document.getElementById('kpiRow');
-      const rows = applyCurrentFilters();
-      const totalEmployees = unique(rows.map(r => r.employeeId)).length;
-      const totalCourseMonths = 12;
-      const totalAssigned = rows.filter(r => r.status !== null).length;
-      const totalQuizzes = Math.round(rows.length * 0.6);
-      const totalCompleted = rows.filter(r => r.status === 'Completed').length;
-      const avgSatisfaction = (() => {
-        const rated = rows.filter(r => r.userRate);
-        const avg = rated.length ? rated.reduce((a, b) => a + b.userRate, 0) / rated.length : 0;
-        return Math.round(avg * 10) / 10;
-      })();
-
-      const items = [
-        { label: 'Total Employees', value: totalEmployees },
-        { label: 'Total Course Months', value: totalCourseMonths },
-        { label: 'Total Assigned Courses', value: totalAssigned },
-        { label: 'Total Quizzes', value: totalQuizzes },
-        { label: 'Total Completed Courses', value: totalCompleted },
-        { label: 'Average Satisfaction Rate', value: avgSatisfaction + ' ⭐' }
-      ];
-
-      container.innerHTML = items.map(it => `
-        <div class="card">
-          <div class="kpi-label">${it.label}</div>
-          <div class="kpi-value">${it.value}</div>
-          <div class="trend positive">▲ Real-time metric</div>
-        </div>
-      `).join('');
-    }
-
-    /**********************************************
-     * TOP RATED COURSES
-     **********************************************/
-    function renderTopCourses() {
-      const box = document.getElementById('topCourses');
-      const rows = applyCurrentFilters();
-      const g = by(rows, 'courseId');
-      const stats = Object.entries(g).map(([cid, list]) => {
-        const name = list[0].course;
-        const count = list.length;
-        const completed = list.filter(x => x.status === 'Completed');
-        const avgRate = completed.length ? (completed.reduce((a, b) => a + (b.userRate || 0), 0) / completed.length) : 0;
-        return { cid, name, count, rating: Math.round(Math.max(3.5, Math.min(5, avgRate || (3.8 + rng() * 1.2))) * 10) / 10 };
-      });
-      stats.sort((a, b) => b.rating - a.rating || b.count - a.count);
-      const top10 = stats.slice(0, 10);
-      box.innerHTML = top10.map(c => {
-        const full = Math.floor(c.rating);
-        const half = (c.rating - full) >= 0.5;
-        const stars = Array.from({ length: 5 }, (_, i) => {
-          if (i < full) return '★';
-          if (i === full && half) return '☆';
-          return '✩';
-        }).join('');
-        return `
-          <div class="course-item">
-            <div>
-              <div class="course-name">${c.name}</div>
-              <div class="meta"><span class="stars">${stars}</span><span>${c.rating}</span> · <span>${c.count} assignments</span></div>
-            </div>
-            <div class="value">#${c.cid}</div>
-          </div>`;
-      }).join('');
-    }
-
-    /**********************************************
-     * SIMPLE BAR CHART (Canvas)
-     **********************************************/
-    function renderChart() {
-      const canvas = document.getElementById('hoursChart');
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const rows = applyCurrentFilters();
-      const months = Array.from({ length: 12 }, (_, i) => i);
-      const sums = months.map(() => 0);
-      rows.forEach(r => {
-        const d = r.completionDate || r.assignDate;
-        const m = new Date(d).getMonth();
-        sums[m] += r.hours;
-      });
-      const max = Math.max(8, ...sums);
-      const W = canvas.width, H = canvas.height;
-      const pad = 40;
-      const bw = (W - pad * 2) / 12 * 0.65;
-      const gap = (W - pad * 2) / 12 * 0.35;
-
-      ctx.strokeStyle = 'rgba(226,232,240,.35)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(pad, H - pad);
-      ctx.lineTo(W - pad, H - pad);
-      ctx.stroke();
-      ctx.font = '12px Inter, system-ui';
-      ctx.fillStyle = 'rgba(148,163,184,1)';
-
-      const monthLbl = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      months.forEach((m, i) => {
-        const x = pad + i * ((W - pad * 2) / 12) + gap / 2;
-        const y = H - pad;
-        ctx.fillText(monthLbl[i], x, y + 16);
-        const h = Math.round((sums[i] / max) * (H - pad * 2));
-        const bx = x;
-        const by = y - h;
-        const grad = ctx.createLinearGradient(0, by, 0, y);
-        grad.addColorStop(0, 'rgba(34,211,238,.9)');
-        grad.addColorStop(1, 'rgba(124,58,237,.9)');
-        ctx.fillStyle = grad;
-        const radius = 8;
-        roundRect(ctx, bx, by, bw, h, radius);
-        ctx.fill();
-      });
-
-      document.getElementById('chartMeta').textContent = `Total hours (filtered): ${sums.reduce((a, b) => a + b, 0)}`;
-
-      function roundRect(ctx, x, y, w, h, r) {
-        if (h <= 0) return;
-        const rr = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rr, y);
-        ctx.arcTo(x + w, y, x + w, y + h, rr);
-        ctx.arcTo(x + w, y + h, x, y + h, rr);
-        ctx.arcTo(x, y + h, x, y, rr);
-        ctx.arcTo(x, y, x + w, y, rr);
-        ctx.closePath();
-      }
-    }
-
-    /**********************************************
-     * FILTER UI
-     **********************************************/
+    const State = { mode: 'department', filters: { departments: new Set(), positions: new Set(), employeeQuery: '', courseId: null } };
+    let chartInstances = {};
+    const applyCurrentFilters = () => { let rows = [...Assignments]; const f = State.filters; if (State.mode === 'department' && f.departments.size) rows = rows.filter(r => f.departments.has(r.department)); if (State.mode === 'position' && f.positions.size) rows = rows.filter(r => f.positions.has(r.position)); if (State.mode === 'employee' && f.employeeQuery.length >= 2) { const q = f.employeeQuery.toLowerCase(); rows = rows.filter(r => r.employee.toLowerCase().includes(q)); } if (State.mode === 'course' && f.courseId) rows = rows.filter(r => r.courseId === f.courseId); return rows; };
+    const renderKPIs = () => { const container = document.getElementById('kpiRow'); const rows = applyCurrentFilters(); const totalEmployees = new Set(rows.map(r => r.employeeId)).size; const totalHours = rows.reduce((sum, r) => sum + r.hours, 0); const graded = rows.filter(r => r.grade != null); const completed = rows.filter(r => r.status === 'Completed'); const rated = rows.filter(r => r.userRate != null); const avgScore = graded.length ? (graded.reduce((sum, r) => sum + r.grade, 0) / graded.length) : 0; const certRate = completed.length ? (completed.filter(r => r.certificate).length / completed.length * 100) : 0; const avgSatisfaction = rated.length ? (rated.reduce((sum, r) => sum + r.userRate, 0) / rated.length) : 0; const items = [{ label: 'Total Employees', value: totalEmployees }, { label: 'Total Courses', value: Courses.length }, { label: 'Total Assignments', value: rows.length }, { label: 'Completed Courses', value: completed.length }, { label: 'Total Quizzes', value: Math.round(rows.length * 0.6) }, { label: 'Avg. Learning Hours', value: totalEmployees > 0 ? (totalHours / totalEmployees).toFixed(1) : 0 }, { label: 'Certification Rate', value: `${certRate.toFixed(0)}%` }, { label: 'Avg. Assessment Score', value: `${avgScore.toFixed(1)}%` }, { label: 'Avg. Satisfaction', value: `${avgSatisfaction.toFixed(1)}★` }]; container.innerHTML = items.map(it => `<div class="card"><div class="kpi-label">${it.label}</div><div class="kpi-value">${it.value}</div></div>`).join(''); };
+    const renderTable = () => { const tbody = document.querySelector('#dataTable tbody'); const rows = applyCurrentFilters(); document.getElementById('resultCount').textContent = `${rows.length} results found`; tbody.innerHTML = rows.slice(0, 600).map(r => `<tr><td>${r.employee}</td><td>${r.position}</td><td>${r.department}</td><td>${r.course}</td><td><span class="status ${r.status.replace(/\s+/g, '-')}">${r.status}</span></td><td>${r.progress}%</td><td>${fmt(r.assignDate)}</td><td>${fmt(r.completionDate) || '-'}</td><td>${r.rangeDays ?? '-'}</td><td>${r.certificate ? 'Yes' : 'No'}</td><td>${r.grade ? r.grade + '%' : '-'}</td><td>${r.badge ?? '-'}</td><td>${fmt(r.nextAssign) || '-'}</td><td>${r.userRate ? ("★".repeat(r.userRate) + "✩".repeat(5 - r.userRate)) : '-'}</td></tr>`).join(''); };
+    const renderAllCharts = () => { Object.values(chartInstances).forEach(chart => chart.destroy()); const d = applyCurrentFilters(); const s = getComputedStyle(document.documentElement); const c = v => s.getPropertyValue(v).trim(); const C = { accent: c('--accent'), good: c('--good'), warn: c('--warn'), muted: c('--muted'), text: c('--text'), bad: c('--bad') }; const h=Array(12).fill(0); d.forEach(r=>h[(r.assignDate).getMonth()]+=r.hours); chartInstances.hours=new Chart(document.getElementById('hoursChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Hours',data:h,backgroundColor:C.accent}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:C.muted}},y:{ticks:{color:C.muted},grid:{color:C.muted+'20'}}}}}); const o=d.filter(r=>r.status==='Completed'),e=o.filter(r=>r.certificate).length;chartInstances.certification=new Chart(document.getElementById('certificationChart'),{type:'doughnut',data:{labels:['Certified','Not Certified'],datasets:[{data:[e,o.length-e],backgroundColor:[C.good,C.muted]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:C.text}}}}}); const t=d.reduce((a,r)=>{a[r.department]=(a[r.department]||0)+r.hours;return a},{});const p=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,5);chartInstances.departments=new Chart(document.getElementById('departmentHoursChart'),{type:'bar',data:{labels:p.map(d=>d[0]),datasets:[{label:'Hours',data:p.map(d=>d[1]),backgroundColor:C.accent}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:C.muted},grid:{color:C.muted+'20'}},y:{ticks:{color:C.muted}}}}}); const n=d.filter(r=>r.status!=='Assigned'),l=n.filter(r=>r.status==='In Progress').length;chartInstances.dropOff=new Chart(document.getElementById('dropOffChart'),{type:'doughnut',data:{labels:['Completed/Failed','In Progress'],datasets:[{data:[n.length-l,l],backgroundColor:[C.accent,C.warn]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:C.text}}}}}); const trendDays=30,trendLabels=[],trendCompletions=Array(trendDays).fill(0),trendFails=Array(trendDays).fill(0);const today=new Date();today.setHours(0,0,0,0);for(let i=trendDays-1;i>=0;i--){const date=new Date(today);date.setDate(today.getDate()-i);trendLabels.push(date.toLocaleDateString('en-US',{month:'short',day:'numeric'}))} d.forEach(r=>{if(r.completionDate){const completionDate=new Date(r.completionDate);completionDate.setHours(0,0,0,0);const diffTime=today-completionDate;const diffDays=Math.floor(diffTime/(1000*60*60*24));if(diffDays>=0&&diffDays<trendDays){const index=trendDays-1-diffDays;if(r.status==='Completed'){trendCompletions[index]++}else if(r.status==='Failed'){trendFails[index]++}}}});chartInstances.dailyTrend=new Chart(document.getElementById('dailyTrendChart'),{type:'line',data:{labels:trendLabels,datasets:[{label:'Completed',data:trendCompletions,borderColor:C.good,backgroundColor:C.good+'20',fill:true,tension:0.4},{label:'Failed',data:trendFails,borderColor:C.bad,backgroundColor:C.bad+'20',fill:true,tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{color:C.text}}},scales:{x:{ticks:{color:C.muted},grid:{color:C.muted+'20'}},y:{ticks:{color:C.muted},grid:{color:C.muted+'20'}}}}}); };
+    const renderTopCourses=()=>{const b=document.getElementById('topCourses');const g=applyCurrentFilters().reduce((m,i)=>((m[i.courseId]||(m[i.courseId]=[])).push(i),m),{});const s=Object.values(g).map(l=>{const c=l.filter(x=>x.status==='Completed'&&x.userRate!=null);const a=c.length?c.reduce((a,b)=>a+b.userRate,0)/c.length:3.8+rng()*1.2;return{id:l[0].courseId,name:l[0].course,count:l.length,rating:Math.round(Math.min(5,a)*10)/10}}).sort((a,b)=>b.rating-a.rating||b.count-a.count);b.innerHTML=s.slice(0,5).map(c=>`<div class=course-item><div><div class=course-name>${c.name}</div><div class=meta><span class=stars>${"★".repeat(Math.floor(c.rating))+"✩".repeat(5-Math.floor(c.rating))}</span><span>${c.rating}</span> · <span>${c.count} assignments</span></div></div><div class=value>#${c.id}</div></div>`).join('')};
+    const renderLeaderboards = () => { const b = applyCurrentFilters().reduce((m, r) => { m[r.employee] || (m[r.employee] = { name: r.employee, hours: 0, completed: 0 }); m[r.employee].hours += r.hours; if (r.status === 'Completed') m[r.employee].completed += 1; return m; }, {}); const a = Object.values(b); document.getElementById('leaderboardHoursContent').innerHTML = [...a].sort((a, b) => b.hours - a.hours).slice(0, 5).map((it, i) => `<div class=lb-item><div class=rank>${i + 1}</div><div>${it.name}</div><div class=value>${Math.round(it.hours)} hrs</div></div>`).join(''); document.getElementById('leaderboardCompletionContent').innerHTML = [...a].sort((a, b) => b.completed - a.completed || b.hours - a.hours).slice(0, 5).map((it, i) => `<div class=lb-item><div class=rank>${i + 1}</div><div>${it.name}</div><div class=value>${it.completed} courses</div></div>`).join(''); };
+    const exportCSV=()=>{const r=applyCurrentFilters();const h=['Employee Name','Position','Department','Course Name','Status','Progress %','Assignment Date','Completion Date','Range (days)','Certificate','Grade','Badge','Next Assignment','Rate'];const c=[h.join(',')];for(const s of r){const v=[s.employee,s.position,s.department,s.course,s.status,s.progress,fmt(s.assignDate),fmt(s.completionDate)||'',s.rangeDays??'',s.certificate?'Yes':'No',s.grade??'',s.badge??'',fmt(s.nextAssign)||'',s.userRate??''];const e=v.map(val=>{const t=String(val);return t.includes(',')||t.includes('"')||t.includes('\n')?`"${t.replace(/"/g,'""')}"`:t});c.push(e.join(','))}const b=new Blob([c.join('\n')],{type:'text/csv;charset=utf-8;'});const l=document.createElement('a'),u=URL.createObjectURL(b);l.setAttribute('href',u);l.setAttribute('download','lms_dashboard_export.csv');l.style.visibility='hidden';document.body.appendChild(l);l.click();document.body.removeChild(l);URL.revokeObjectURL(u)};
     function setupFilters() {
-      // Mode tabs
-      document.querySelectorAll('#modeTabs button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#modeTabs button').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          State.mode = btn.dataset.mode;
-          refreshVisibility();
-        });
-      });
-
-      // Department dropdown
-      const depBox = document.getElementById('depDropdown');
-      depBox.innerHTML = Departments.map(dep => {
-        const id = 'dep_' + dep;
-        return `<label class="dropdown-item"><input type="checkbox" id="${id}" value="${dep}" /> <span>${dep}</span></label>`;
-      }).join('');
-      depBox.querySelectorAll('input[type=checkbox]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          cb.checked ? State.filters.departments.add(cb.value) : State.filters.departments.delete(cb.value);
-          renderChips('depChips', Array.from(State.filters.departments));
-          updateDropdownToggle();
-        });
-      });
-
-      // Dropdown toggle
-      const depToggle = document.getElementById('depToggle');
-      depToggle.addEventListener('click', () => {
-        const menu = document.getElementById('depDropdown');
-        menu.classList.toggle('show');
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', e => {
-        if (!document.getElementById('ctlDepartment').contains(e.target)) {
-          document.getElementById('depDropdown').classList.remove('show');
-        }
-      });
-
-      function updateDropdownToggle() {
-        const selected = Array.from(State.filters.departments);
-        const toggle = document.getElementById('depToggle');
-        toggle.innerHTML = selected.length ? `${selected.join(', ')} <span>▼</span>` : 'Select Departments <span>▼</span>';
-      }
-
-      // Position checkboxes
-      const posBox = document.getElementById('posMultiselect');
-      posBox.innerHTML = Positions.map(pos => {
-        const id = 'pos_' + pos.replace(/\s+/g, '_');
-        return `<label style="display:flex;align-items:center;gap:8px;margin:6px 0">
-          <input type="checkbox" id="${id}" value="${pos}" /> <span>${pos}</span>
-        </label>`;
-      }).join('');
-      posBox.querySelectorAll('input[type=checkbox]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          cb.checked ? State.filters.positions.add(cb.value) : State.filters.positions.delete(cb.value);
-          renderChips('posChips', Array.from(State.filters.positions));
-        });
-      });
-
-      // Employee search
-      const empSearch = document.getElementById('empSearch');
-      empSearch.addEventListener('input', () => {
-        State.filters.employeeQuery = empSearch.value.trim();
-      });
-
-      // Courses
-      const courseSel = document.getElementById('courseSelect');
-      courseSel.innerHTML = `<option value="">All</option>` + Courses.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      courseSel.addEventListener('change', () => {
-        State.filters.courseId = courseSel.value || null;
-      });
-
-      document.getElementById('applyFilters').addEventListener('click', () => {
-        renderAll();
-      });
-
-      document.getElementById('btnReset').addEventListener('click', () => {
-        State.mode = 'department';
-        State.filters = { departments: new Set(), positions: new Set(), employeeQuery: '', courseId: null };
-        document.querySelectorAll('#modeTabs button').forEach(b => b.classList.remove('active'));
-        document.querySelector('#modeTabs [data-mode=department]').classList.add('active');
-        document.querySelectorAll('#depDropdown input, #posMultiselect input').forEach(i => i.checked = false);
-        document.getElementById('empSearch').value = '';
-        document.getElementById('courseSelect').value = '';
-        renderChips('depChips', []);
-        renderChips('posChips', []);
-        updateDropdownToggle();
-        refreshVisibility();
-        renderAll();
-      });
-
-      document.getElementById('btnExport').addEventListener('click', exportCSV);
-
-      // Theme toggle
-      document.getElementById('themeToggle').addEventListener('change', e => {
-        document.body.setAttribute('data-theme', e.target.checked ? 'light' : 'dark');
-      });
-
+      const refreshVisibility=()=>{const m=State.mode;document.getElementById('ctlDepartment').style.display=m==='department'?'flex':'none';document.getElementById('ctlPosition').style.display=m==='position'?'flex':'none';document.getElementById('ctlEmployee').style.display=m==='employee'?'flex':'none';document.getElementById('ctlCourse').style.display=m==='course'?'flex':'none';};
+      const clearAllSelections=()=>{State.filters.departments.clear();State.filters.positions.clear();State.filters.employeeQuery='';State.filters.courseId=null;document.querySelectorAll('#depDropdown input, #posDropdown input').forEach(c=>c.checked=false);document.getElementById('empSearch').value='';document.getElementById('courseSelect').value='';document.getElementById('depToggle').innerHTML='Select Departments <span>▼</span>';document.getElementById('posToggle').innerHTML='Select Positions <span>▼</span>';document.getElementById('depChips').innerHTML='';document.getElementById('posChips').innerHTML='';};
+      const resetStateAndRender = () => { State.mode = 'department'; document.querySelectorAll('#modeTabs button').forEach(b => b.classList.remove('active')); document.querySelector('#modeTabs button[data-mode="department"]').classList.add('active'); clearAllSelections(); refreshVisibility(); renderAll(); };
+      const setupDropdown=(c,t,d,h,i,s,p)=>{const e=document.getElementById(d);e.innerHTML=i.map(item=>`<label class="dropdown-item"><input type="checkbox" value="${item}"> <span>${item}</span></label>`).join('');e.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{cb.checked?s.add(cb.value):s.delete(cb.value);document.getElementById(h).innerHTML=Array.from(s).map(x=>`<span class="chip">${x}</span>`).join('');const o=document.getElementById(t),l=Array.from(s).join(', ');o.innerHTML=s.size?`${l.substring(0,20)}${l.length>20?'...':''} <span>▼</span>`:`${p} <span>▼</span>`}));document.getElementById(t).addEventListener('click',()=>e.classList.toggle('show'))};
+      setupDropdown('ctlDepartment','depToggle','depDropdown','depChips',Departments,State.filters.departments,'Select Departments');setupDropdown('ctlPosition','posToggle','posDropdown','posChips',Positions,State.filters.positions,'Select Positions');
+      document.addEventListener('click',e=>{if(!document.getElementById('ctlDepartment').contains(e.target))document.getElementById('depDropdown').classList.remove('show');if(!document.getElementById('ctlPosition').contains(e.target))document.getElementById('posDropdown').classList.remove('show')});
+      document.getElementById('empSearch').addEventListener('input',e=>{clearAllSelections();State.filters.employeeQuery=e.target.value.trim()});const courseSel=document.getElementById('courseSelect');courseSel.innerHTML=`<option value="">All Courses</option>`+Courses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');courseSel.addEventListener('change',e=>{clearAllSelections();State.filters.courseId=e.target.value||null});
+      document.querySelectorAll('#modeTabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#modeTabs button').forEach(t=>t.classList.remove('active'));b.classList.add('active');State.mode=b.dataset.mode;clearAllSelections();refreshVisibility();renderAll()}));
+      document.getElementById('applyFilters').addEventListener('click',renderAll);document.getElementById('themeToggle').addEventListener('change',e=>{document.body.setAttribute('data-theme',e.target.checked?'light':'dark');renderAllCharts()});document.getElementById('btnReset').addEventListener('click',resetStateAndRender);document.getElementById('btnExport').addEventListener('click',exportCSV);
       refreshVisibility();
     }
+    function setupLeaderboardSwitch() {
+        const switchContainer = document.getElementById('leaderboardSwitch');
+        const lbHours = document.getElementById('leaderboardHoursContent');
+        const lbCompleted = document.getElementById('leaderboardCompletionContent');
 
-    function refreshVisibility() {
-      const showDep = State.mode === 'department';
-      const showPos = State.mode === 'position';
-      const showEmp = State.mode === 'employee';
-      const showCourse = State.mode === 'course';
-      document.getElementById('ctlDepartment').style.display = showDep ? 'block' : 'none';
-      document.getElementById('ctlPosition').style.display = showPos ? 'block' : 'none';
-      document.getElementById('ctlEmployee').style.display = showEmp ? 'block' : 'none';
-      document.getElementById('ctlCourse').style.display = showCourse ? 'block' : 'none';
+        switchContainer.addEventListener('click', (e) => {
+            const button = e.target.closest('button');
+            if (button) {
+                switchContainer.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const targetLb = button.dataset.leaderboard;
+                lbHours.style.display = targetLb === 'hours' ? 'flex' : 'none';
+                lbCompleted.style.display = targetLb === 'completion' ? 'flex' : 'none';
+            }
+        });
     }
-
-    function renderChips(elId, items) {
-      const el = document.getElementById(elId);
-      el.innerHTML = items.map(x => `<span class="chip">${x}</span>`).join('');
-    }
-
-    /**********************************************
-     * TABLE & LEADERBOARDS
-     **********************************************/
-    function renderTable() {
-      const tbody = document.querySelector('#dataTable tbody');
-      const rows = applyCurrentFilters();
-      document.getElementById('resultCount').textContent = `${rows.length} results`;
-      tbody.innerHTML = rows.slice(0, 600).map(r => {
-        const statusClass = r.status === 'In Progress' ? '"In Progress"' : r.status;
-        return `<tr>
-          <td>${r.employee}</td>
-          <td>${r.position}</td>
-          <td>${r.department}</td>
-          <td>${r.course}</td>
-          <td><span class="status ${statusClass}">${r.status}</span></td>
-          <td>${r.progress}%</td>
-          <td>${fmt(r.assignDate)}</td>
-          <td>${r.completionDate ? fmt(r.completionDate) : '-'}</td>
-          <td>${r.rangeDays ?? '-'}</td>
-          <td>${r.certificate ? 'Yes' : '-'}</td>
-          <td>${r.grade ? r.grade + '%' : '-'}</td>
-          <td>${r.badge ?? '-'}</td>
-          <td>${r.nextAssign ? fmt(r.nextAssign) : '-'}</td>
-          <td>${r.userRate ? ("★".repeat(r.userRate) + "✩".repeat(5 - r.userRate)) : '-'}</td>
-        </tr>`;
-      }).join('');
-    }
-
-    function renderLeaderboards() {
-      const rows = applyCurrentFilters();
-      const byEmp = {};
-      rows.forEach(r => {
-        const k = r.employee;
-        byEmp[k] ||= { name: r.employee, hours: 0, completed: 0 };
-        byEmp[k].hours += r.hours;
-        if (r.status === 'Completed') byEmp[k].completed += 1;
-      });
-      const arr = Object.values(byEmp);
-      const topHours = arr.sort((a, b) => b.hours - a.hours).slice(0, 5);
-      const topCompleted = [...arr].sort((a, b) => b.completed - a.completed || b.hours - a.hours).slice(0, 5);
-
-      document.getElementById('lbHours').innerHTML = topHours.map((it, idx) => `
-        <div class="lb-item"><div class="rank">${idx + 1}</div><div>${it.name}</div><div class="value">${Math.round(it.hours)} h</div></div>
-      `).join('');
-      document.getElementById('lbCompleted').innerHTML = topCompleted.map((it, idx) => `
-        <div class="lb-item"><div class="rank">${idx + 1}</div><div>${it.name}</div><div class="value">${it.completed}</div></div>
-      `).join('');
-    }
-
-    /**********************************************
-     * EXPORT
-     **********************************************/
-    function exportCSV() {
-      const rows = applyCurrentFilters();
-      const headers = [
-        'Employee Name', 'Position', 'Department', 'Course Name', 'Status', 'Progress %', 'Assignment Date', 'Completion Date', 'Range (days)', 'Certificate', 'Grade', 'Badge', 'Next Assignment', 'Rate'
-      ];
-      const lines = [headers.join(',')];
-      rows.forEach(r => {
-        const vals = [r.employee, r.position, r.department, r.course, r.status, r.progress, fmt(r.assignDate), r.completionDate ? fmt(r.completionDate) : '', r.rangeDays ?? '', r.certificate ? 'Yes' : '', r.grade ?? '', r.badge ?? '', r.nextAssign ? fmt(r.nextAssign) : '', r.userRate ?? ''];
-        lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      });
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'lms_export.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    /**********************************************
-     * MASTER RENDER
-     **********************************************/
-    function renderAll() {
-      renderKPIs();
-      renderTopCourses();
-      renderChart();
-      renderTable();
-      renderLeaderboards();
-    }
-
-    // Init
+    function renderAll() { renderKPIs(); renderTopCourses(); renderAllCharts(); renderTable(); renderLeaderboards(); }
     setupFilters();
+    setupLeaderboardSwitch();
     renderAll();
   </script>
 </body>
